@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rochan Kumar Saravanakannan | AI, LLM and RAG Engineer</title><meta name="description" content="Hybrid retrieval, grounded answers, MCP tool gateways and cloud deployment, each with real evaluation numbers.">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="bg"></canvas>
+<header><a class="logo" href="index.html">RS</a><nav><a href="index.html">Home</a><a href="ai.html" class=on>AI and LLM</a><a href="robotics.html">Robotics</a><a href="rag-demo/">RAG demo</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero"><div class="heroTxt"><p class="eyebrow">Rochan Kumar Saravanakannan</p><h1>LLM, RAG and agent systems, built to be <em>checked</em>.</h1><p class="sub">Hybrid retrieval, grounded answers, MCP tool gateways and cloud deployment, each with real evaluation numbers.</p>
+<div class="cta"><a class="btn" href="#projects">See the work</a><a class="btn ghost" href="rag-demo/">RAG demo</a><a class="btn ghost" href="https://github.com/Dyresty" target="_blank" rel="noopener">GitHub</a></div></div><img class="me" src="photo.jpg" alt="Portrait of Rochan Kumar Saravanakannan"></section>
+<section id="strengths"><h2>What I bring</h2><div class="grid4"><div class="s reveal"><h4>I measure things</h4><p>Every project reports held-out numbers, confidence intervals and what did not work. I would rather show a 30% result with a reason than a demo reel.</p></div><div class="s reveal"><h4>From model to system</h4><p>Retrieval, agents and tool gateways with auth, caching, audit logs and CI, not just notebooks.</p></div><div class="s reveal"><h4>Robot learning and perception</h4><p>Imitation learning in simulation, camera perception, 3 years of ROS2 including Autoware, and Jetson work on real sensors.</p></div><div class="s reveal"><h4>Careful engineering</h4><p>Test suites, GitHub Actions, infrastructure as code and keyless cloud setups.</p></div></div></section>
+<section id="projects"><h2>AI and LLM projects</h2><div class="cards"><article class="card reveal">
+<div class="kicker">LLM / RAG</div>
+<h3>Enterprise Hybrid RAG Platform</h3>
+<p class="lead">Question answering over 1,479 EU research projects (8,298 chunks) with grounded answers and numbered citations.</p>
+<p>Dense search and BM25 are fused with Reciprocal Rank Fusion, then a cross-encoder reranks the candidates. Parent-child chunking keeps retrieval precise while the model still sees full context. It runs on any OpenAI-compatible endpoint, so it also works fully on-prem with vLLM or Ollama.</p>
+<div class="stats"><div class="stat"><b>0.892</b><span>Hit@1 with rerank (0.838 hybrid)</span></div><div class="stat"><b>0.937</b><span>MRR</span></div><div class="stat"><b>1.00</b><span>Hit@1 on acronym and grant-ID questions</span></div></div>
+<p class="more">I also fine-tuned a small open model with QLoRA so it answers in the required format on-prem. Citation rate went from 0.757 to 0.892 on 261 training examples, with faithfulness 1.0.</p>
+<div class="foot"><span class="stack">Python, Qdrant, BM25, bge, cross-encoder, QLoRA, FastAPI</span><span class="btns"><a class="btn ghost" href="rag-demo/">Open demo</a><a class="btn ghost" href="https://github.com/Dyresty/enterprise-hybrid-rag" target="_blank" rel="noopener">View on GitHub</a></span></div>
+</article><article class="card reveal">
+<div class="kicker">Agents / MCP</div>
+<h3>Enterprise MCP Tool Gateway</h3>
+<p class="lead">A secured Model Context Protocol gateway that gives agents controlled access to GitHub, PostgreSQL, a sandboxed document folder and a search service.</p>
+<p>Every tool call goes through one pipeline: registry lookup, JWT authentication, role checks, rate limiting, Redis caching, retries with timeouts and an audit log. Policies live in the registry, so a tool can be disabled without a deploy. A LangGraph agent uses the gateway and is exposed to other agents over A2A.</p>
+<div class="stats"><div class="stat"><b>84</b><span>tests</span></div><div class="stat"><b>7</b><span>pipeline stages per call</span></div><div class="stat"><b>MCP + A2A</b><span>tools and agent-to-agent</span></div></div>
+
+<div class="foot"><span class="stack">Python, MCP, LangGraph, A2A, PostgreSQL, Redis, Langfuse</span><span class="btns"><a class="btn ghost" href="https://github.com/Dyresty/enterprise-mcp-gateway" target="_blank" rel="noopener">View on GitHub</a></span></div>
+</article><article class="card reveal">
+<div class="kicker">GenAI / Cloud</div>
+<h3>Insurance Assistant on Azure</h3>
+<p class="lead">A self-service assistant for a fictitious insurer: it answers from the policy terms with clause-level citations and files claims only after the customer confirms.</p>
+<p>A LangGraph agent runs on Azure Container Apps with Azure OpenAI and Azure AI Search (hybrid BM25 plus vector). No keys or passwords anywhere: managed identities and Entra ID roles only. Infrastructure is Bicep, deployment is GitHub Actions with OIDC, and personal data is masked before logging.</p>
+<div class="stats"><div class="stat"><b>Keyless</b><span>managed identity everywhere</span></div><div class="stat"><b>Bicep + OIDC</b><span>infrastructure as code, CI/CD</span></div><div class="stat"><b>MCP</b><span>read-only search endpoint</span></div></div>
+
+<div class="foot"><span class="stack">Azure, Bicep, LangGraph, FastAPI, AI Search, GitHub Actions</span><span class="btns"><a class="btn ghost" href="https://github.com/Dyresty/azure-insurance-assistant" target="_blank" rel="noopener">View on GitHub</a></span></div>
+</article><article class="card reveal">
+<div class="kicker">Robot learning</div>
+<h3>Franka FR3 Pick and Place</h3>
+<p class="lead">A Franka Research 3 arm in MuJoCo that picks a cube and places it on a random goal. Scene, controller, expert and policies are all written from scratch.</p>
+<p>I compared behaviour cloning, a diffusion policy and an image policy on 300 held-out episodes per row. The most useful result was that expert quality mattered more than policy class, and that splitting perception from control recovered almost all of the performance that the end-to-end image policy lost.</p>
+<div class="stats"><div class="stat"><b>96.7%</b><span>image perception plus state policy</span></div><div class="stat"><b>93.7%</b><span>state behaviour cloning</span></div><div class="stat"><b>48.7%</b><span>end-to-end image policy</span></div></div>
+<p class="more">Three training seeds, 100 held-out episodes each, with Wilson intervals reported. The diffusion policy reached 55% and I say plainly in the repo that it was a small untuned model.</p>
+<div class="foot"><span class="stack">Python, MuJoCo, PyTorch, inverse kinematics, diffusion policy</span><span class="btns"><a class="btn ghost" href="https://github.com/Dyresty/fr3-pickplace" target="_blank" rel="noopener">View on GitHub</a></span></div>
+</article></div></section>
+<section id="exp"><h2>Industry and research</h2><div class="grid2"><div class="ex reveal"><b>Fraunhofer</b><span>Research work on real-time perception</span><p>Worked with sensors and their drivers on Jetson hardware for real-time systems.</p></div><div class="ex reveal"><b>Valeo</b><span>Autonomous driving</span><p>Used LiDAR and vehicle data to create lane maps.</p></div></div></section>
+<section id="contact" class="contact"><h2>Let us talk</h2><p>I am looking for a full-time role in AI engineering or robotics and perception, in Germany or anywhere I can relocate to. I can start on 1 January 2027.</p>
+<div class="cta"><a class="btn" href="mailto:srochankumar.srk@gmail.com">srochankumar.srk@gmail.com</a><a class="btn ghost" href="https://github.com/Dyresty" target="_blank" rel="noopener">github.com/Dyresty</a></div></section>
+</main>
+<footer>Rochan Kumar Saravanakannan</footer>
+<script src="site.js"></script></body></html>
