@@ -36,9 +36,9 @@
 <h3>Insurance Assistant on Azure</h3>
 <p class="lead">A self-service assistant for a fictitious insurer: it answers from the policy terms with clause-level citations and files claims only after the customer confirms.</p>
 <p>A LangGraph agent runs on Azure Container Apps with Azure OpenAI and Azure AI Search (hybrid BM25 plus vector). No keys or passwords anywhere: managed identities and Entra ID roles only. Infrastructure is Bicep, deployment is GitHub Actions with OIDC, and personal data is masked before logging.</p>
-<div class="stats"><div class="stat"><b>Keyless</b><span>managed identity everywhere</span></div><div class="stat"><b>Bicep + OIDC</b><span>infrastructure as code, CI/CD</span></div><div class="stat"><b>MCP</b><span>read-only search endpoint</span></div></div>
+<div class="stats"><div class="stat"><b>1.000</b><span>Hit@3 on Azure AI Search</span></div><div class="stat"><b>0.896</b><span>MRR</span></div><div class="stat"><b>0.958</b><span>faithfulness</span></div></div><p class="more">It is deployed and running on Azure. Try it with the demo policy number MV-100001. The numbers above come from a labelled set of 24 questions run against the deployed search index.</p>
 
-<div class="foot"><span class="stack">Azure, Bicep, LangGraph, FastAPI, AI Search, GitHub Actions</span><span class="btns"><a class="btn ghost" href="https://github.com/Dyresty/azure-insurance-assistant" target="_blank" rel="noopener">View on GitHub</a></span></div>
+<div class="foot"><span class="stack">Azure, Bicep, LangGraph, FastAPI, AI Search, GitHub Actions</span><span class="btns"><a class="btn ghost" href="https://insassist-app.blackdune-09f8dd29.swedencentral.azurecontainerapps.io" target="_blank" rel="noopener">Open live app</a><a class="btn ghost" href="https://github.com/Dyresty/azure-insurance-assistant" target="_blank" rel="noopener">View on GitHub</a></span></div>
 </article><article class="card reveal">
 <div class="kicker">Computer vision</div>
 <h3>Small-Object Detection with SAHI</h3>
